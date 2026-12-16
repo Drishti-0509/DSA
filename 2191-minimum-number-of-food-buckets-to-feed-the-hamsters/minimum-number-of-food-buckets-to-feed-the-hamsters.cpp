@@ -3,8 +3,10 @@ public:
     int minimumBuckets(string hamsters) {
          int n = hamsters.length() ;
          int count =0 ;
+
          if (n == 1)
     return hamsters[0] == 'H' ? -1 : 0;
+
          if( hamsters[0] == 'H' && hamsters[1] == '.'){
      hamsters[1] = 'B' ;
     count++ ;
@@ -14,6 +16,7 @@ public:
   if( hamsters[0] == 'H' && hamsters[1] == 'H'){
     return -1;
   }
+
   if( hamsters[n-1] == 'H' && hamsters[n-2] == 'H'){
     return -1 ;
   }
@@ -24,11 +27,12 @@ public:
 
             if (hamsters[i] != 'H')
     continue;
+
      if (hamsters[i-1] == 'B' || hamsters[i+1] == 'B')
     continue;
 
 
-  if( hamsters[i] == 'H' && hamsters[i-1] == 'H' && hamsters[i+1] == 'H'){
+  if(  hamsters[i-1] == 'H' && hamsters[i+1] == 'H'){
     return -1 ;
   }
  

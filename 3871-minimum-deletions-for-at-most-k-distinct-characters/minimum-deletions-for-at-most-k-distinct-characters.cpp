@@ -1,15 +1,19 @@
 class Solution {
 public:
     int minDeletion(string s, int k) {
-        unordered_map<char,int> mp;
+        unordered_map<char, int> mp;
 
-        for(char ch : s) {
-            mp[ch]++;
+        int n = s.size();
+
+        for(int i = 0; i < n; i++) {
+            mp[s[i]]++;
         }
 
         int m = mp.size();
 
-        if(m <= k) return 0;
+        if(m <= k) {
+            return 0;
+        }
 
         vector<int> freq;
 
@@ -19,9 +23,10 @@ public:
 
         sort(freq.begin(), freq.end());
 
-        int ans = 0, i = 0;
+        int ans = 0;
+        int i = 0;
 
-        while(m > k) {
+        while(m > k && i < freq.size()) {
             ans += freq[i];
             i++;
             m--;
